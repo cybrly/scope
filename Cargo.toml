@@ -1,0 +1,28 @@
+[package]
+name = "scope"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Enforce engagement scope at the network layer. Allow or deny CIDRs and IP lists via iptables or nftables so out-of-scope hosts cannot be reached from the operator's machine."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["pentest", "security", "firewall", "scope", "cidr"]
+categories = ["command-line-utilities", "network-programming"]
+authors = ["cybrly <christopher.neuwirth@gmail.com>"]
+repository = "https://github.com/cybrly/scope"
+homepage = "https://github.com/cybrly/scope"
+
+[[bin]]
+name = "scope"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ipnet = "2"
+libc = "0.2"
+signal-hook = "0.3"
+
+[profile.release]
+lto = "thin"
+strip = true
